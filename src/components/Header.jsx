@@ -1,24 +1,25 @@
+// src/components/Header.jsx
 import { Link } from "react-router-dom";
 
-export default function Header() {
-  const cartCount = 0;
+export default function Header({ cart }) {
+  const cartCount = cart.total;
 
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-header__logo">
-          Myshop
-        </Link>
+        <h1 className="site-header__title">
+          <Link to="/">Myshop</Link>
+        </h1>
         <nav className="site-header__nav">
           <Link to="/">home</Link>
           <Link to="/about">about</Link>
+          <Link to="/favorites">favorites</Link>
+          <Link to="/cart" className="site-header__cart-link">
+            cart
+            {cartCount > 0 && <span className="site-header__cart-badge">{cartCount}</span>}
+          </Link>
         </nav>
-        <Link to="/cart" className="site-header__cart" aria-label="カート">
-          <span className="site-header__cart-icon" aria-hidden="true">🛒</span>
-          <span className="site-header__cart-badge">{cartCount}</span>
-        </Link>
       </div>
-      <p className="site-header__lead">header部分は、自由にデザインしてください。</p>
     </header>
   );
 }

@@ -1,49 +1,30 @@
+// src/pages/Home.jsx
 import { useEffect, useState } from "react";
 import ItemCard from "../components/ItemCard.jsx";
 
-const INITIAL_COUNT = 9;
-const STEP = 9;
-
-export default function Home() {
-  const [items, setItems] = useState([]);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
-  const [loading, setLoading] = useState(true);
+export default function Home({ favorites, cart }) { // cartを追加
+  const [data, setData] = useState({ items: [] });
 
   useEffect(() => {
     fetch("/items.json")
       .then((res) => res.json())
-      .then((data) => {
-        setItems(data.items);
-        setLoading(false);
-      });
+      .then((data) => setData(data));
   }, []);
-
-  if (loading) {
-    return <p className="loading">読み込み中...</p>;
-  }
-
-  const visibleItems = items.slice(0, visibleCount);
-  const hasMore = visibleCount < items.length;
 
   return (
     <div className="home">
-      <h2 className="home__title">item</h2>
+      <div className="home__hero">
+        <h2>Myshop</h2>
+        <p>私のお気に入りアイテムを紹介します</p>
+      </div>
       <ul className="home__list">
-        {visibleItems.map((item) => (
+        {data.items.map((item) => (
           <li key={item.id}>
-            <ItemCard item={item} />
+            {/* cartを追加 */}
+            <ItemCard item={item} favorites={favorites} cart={cart} />
           </li>
         ))}
       </ul>
-      {hasMore && (
-        <button
-          type="button"
-          className="home__more"
-          onClick={() => setVisibleCount((c) => c + STEP)}
-        >
-          more
-        </button>
-      )}
     </div>
   );
 }
