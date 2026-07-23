@@ -1,14 +1,16 @@
 // src/pages/Cart.jsx
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../firebase.js";
 
 export default function Cart({ cart }) {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    fetch("/items.json")
-      .then((res) => res.json())
-      .then((data) => setItems(data.items));
+    getDocs(collection(db, "items")).then((snapshot) => {
+      setItems(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+    });
   }, []);
 
   const rows = cart.entries
@@ -37,7 +39,7 @@ export default function Cart({ cart }) {
       <ul className="cart-list">
         {rows.map((row) => (
           <li key={row.id} className="cart-row">
-            <img src={row.image} alt={row.name} />
+            <img src={"/" + row.image} alt={row.name} />
             <div className="cart-row__info">
               <p>{row.name}</p>
               <p>¥{row.price.toLocaleString()}</p>

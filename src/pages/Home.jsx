@@ -2,25 +2,29 @@
 import { useEffect, useState } from "react";
 import ItemCard from "../components/ItemCard.jsx";
 
-export default function Home({ favorites, cart }) { // cartを追加
-  const [data, setData] = useState({ items: [] });
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../firebase.js";
+
+export default function Home({ favorites, cart }) {
+  // ★修正： data ではなく items に変更
+  const [items, setItems] = useState([]);
 
   useEffect(() => {
-    fetch("/items.json")
-      .then((res) => res.json())
-      .then((data) => setData(data));
+    getDocs(collection(db, "items")).then((snapshot) => {
+      setItems(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+    });
   }, []);
 
   return (
     <div className="home">
       <div className="home__hero">
-        <h2>Myshop</h2>
-        <p>私のお気に入りアイテムを紹介します</p>
+        <h2>亀田のMyshop</h2>
+        <p>亀田のマイショップです</p>
       </div>
       <ul className="home__list">
-        {data.items.map((item) => (
+        {/* ★修正： data.items ではなく items.map に変更 */}
+        {items.map((item) => (
           <li key={item.id}>
-            {/* cartを追加 */}
             <ItemCard item={item} favorites={favorites} cart={cart} />
           </li>
         ))}

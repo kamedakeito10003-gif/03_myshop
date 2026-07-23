@@ -16,12 +16,26 @@
 
 html,
 body {
-  margin: 0;
-  padding: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-family);
-  -webkit-font-smoothing: antialiased;
+  /* ベースとなる鮮やかなブルー */
+  background-color: #173db3;
+
+  background-image:
+    /* 1層目: 上から下へフェードアウトする黒（上部のドットを隠して真っ黒にする） */
+    linear-gradient(to bottom, #050508 40%, transparent 60%),
+    /* 2層目: 下から上へフェードアウトする青（下部のドットを隠して真っ青にする） */
+    linear-gradient(to top, #173db3 25%, transparent 50%),
+    /* 3層目: 全面に敷き詰めるベースの黒いドット柄 */
+    radial-gradient(#050508 2px, transparent 2.5px);
+
+  /* それぞれの層のサイズ指定（ドットは12px間隔で配置） */
+  background-size: 100% 100%, 100% 100%, 12px 12px;
+
+  /* スクロールしても背景のグラデーション位置を画面に固定する */
+  background-attachment: fixed;
+
+  /* 背景が暗くなるため、アプリ全体の基本の文字色を白に設定 */
+  color: #ffffff;
+
 }
 
 a {
@@ -59,8 +73,20 @@ img {
 /* ---------- Header ---------- */
 
 .site-header {
-  background: var(--color-header);
+  background: transparent;
+  /* 透明に変更 */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  /* うっすら線を引く */
   padding: 24px 16px 48px;
+}
+
+.site-header a {
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s ease;
+}
+
+.site-header a:hover {
+  color: #ffffff;
 }
 
 .site-header__inner {
@@ -120,13 +146,14 @@ img {
   margin: 40px auto 0;
   text-align: center;
   font-size: 14px;
-  color: #555;
+  color: rgba(255, 255, 255, 0.6);
+  /* #555 だと暗くて見えないため変更 */
 }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 32px 16px;
   text-align: center;
   background: transparent;
@@ -148,56 +175,22 @@ img {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 14px;
-  color: var(--color-text);
-  transition: background 0.2s ease;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
 }
 
 .site-footer__sns a:hover {
-  background: var(--color-border);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .site-footer__copy {
   margin: 0;
   font-size: 12px;
-  color: var(--color-muted);
-}
-
-/* ---------- Home ---------- */
-
-.home__title {
-  text-align: center;
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0 0 24px;
-}
-
-.home__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.home__more {
-  display: block;
-  margin: 40px auto 0;
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--color-text);
-}
-
-.home__more:hover {
-  color: var(--color-accent);
-}
-
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: var(--color-muted);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- ItemCard ---------- */

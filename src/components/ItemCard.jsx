@@ -19,7 +19,7 @@ export default function ItemCard({ item, favorites, cart }) { // cartを追加
   return (
     <Link to={`/items/${item.id}`} className="item-card">
       <div className="item-card__image">
-        <img src={item.image} alt={item.name} />
+        <img src={"/" + item.image} alt={item.name} />
         {item.status === "soldout" && (
           <span className="item-card__badge">soldout</span>
         )}
